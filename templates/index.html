@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Чат с LLM — Gustus legibus non subjacet</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="diner-background" style="background-image: url('/static/images/kitchen.jpg'); background-size: cover;">
+    <!-- Неоновая вывеска -->
+    <div class="neon-header">
+        <h1 class="neon-sign">Gustus legibus non subjacet</h1>
+    </div>
+
+    <!-- Контейнер чата -->
+    <div class="chat-container diner-wood">
+        <button id="clear-chat" class="clear-btn neon-button">Очистить чат</button>
+        <div id="chat-box" class="chat-box diner-chat"></div>
+
+        <form id="chat-form" autocomplete="off" class="diner-form">
+            <input
+                type="text"
+                id="user-input"
+                placeholder="Приветствую! Что будем готовить?"
+                required
+                class="diner-input"
+            >
+            <button type="submit" class="neon-button">Отправить</button>
+        </form>
+    </div>
+
+    <!-- Подключение JS -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

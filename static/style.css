@@ -1,0 +1,182 @@
+/* Общий фон — размытое фото кухни в ретро‑стиле */
+.diner-background {
+    background:
+        linear-gradient(
+            180deg,
+            rgba(40, 30, 20, 0.8),    /* Тёмно‑коричневый с прозрачностью */
+            rgba(180, 150, 110, 0.8)  /* Тёплый бежевый с прозрачностью */
+        ),
+        url('/static/images/kitchen-retro.jpg') center/cover no-repeat;
+    
+    min-height: 100vh;
+    color: #f5f0e6;           /* Кремовый текст — лучше читается на фоне */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    filter: blur(0.5px);    /* Лёгкое размытие фона */
+    -webkit-filter: blur(0.5px);
+}
+
+
+/* Защита от двойного размытия контента */
+body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+/* Неоновая вывеска сверху */
+.neon-header {
+    text-align: center;
+    padding: 12px 0;
+    backdrop-filter: blur(4px);
+    background: rgba(0, 0, 0, 0.15);
+}
+
+.neon-sign {
+    font-family: 'Bebas Neue', cursive, sans-serif;
+    font-size: 3rem;
+    color: #ffffff;           /* Чистый белый для контраста */
+    text-shadow:
+        0 0 6px #ff7bac,   /* Розово‑малиновый */
+        0 0 8px #ff8fbc,
+        0 0 8px #ffa500,  /* Оранжевый */
+        0 0 8px #ffd700,  /* Золотистый */
+        0 0 8px #ff7bac;
+    margin: 0;
+    letter-spacing: 1px;
+}
+
+/* Анимация мерцания вывески */
+@keyframes flicker {
+    0%, 10%, 10%, 10% {
+        text-shadow:
+            0 0 4px #ff7bac,
+            0 0 8px #ff8fbc,
+            0 0 8px #ffa500,
+            0 0 8px #ffd700,
+            0 0 8px #ff7bac;
+    }
+    10%, 10%, 10% {
+        text-shadow: none;
+    }
+}
+
+.neon-sign {
+    animation: flicker 1.5s infinite;
+    -webkit-text-stroke: 1px rgba(255, 117, 172, 0.4);
+}
+
+/* Деревянная подложка под чат */
+.diner-wood {
+    background-color: rgba(200, 170, 130, 0.98);  /* Более тёплый древесный */
+    box-shadow:
+        0 5px 12px rgba(0, 0, 0, 0.2),
+        0 0 25px rgba(255, 117, 172, 0.2);
+    border-radius: 14px;
+    padding: 32px;
+    margin: 24px auto;
+    max-width: 1200px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+/* Стили для чата */
+.diner-chat {
+    background-color: rgba(15, 10, 5, 0.6);     /* Тёмно‑коричневый полупрозрачный */
+    padding: 18px;
+    border-radius: 12px;
+    margin-bottom: 24px;
+    min-height: 320px;
+    overflow-y: auto;
+    border: 1px solid rgba(255, 117, 172, 0.3);
+    backdrop-filter: blur(4px);
+}
+
+
+/* Форма чата — в стиле динера */
+.diner-form {
+    display: flex;
+    gap: 16px;
+    padding: 18px 0 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.diner-input {
+    flex: 1;
+    padding: 14px 18px;
+    border: none;
+    border-radius: 12px;
+    background-color: rgba(255, 255, 255, 0.052);  /* Светлее фон поля ввода */
+    color: #f5f0e6;                             /* Кремовый текст */
+    font-size: 17px;
+    outline: none;
+    transition: background-color 0.35s ease;
+}
+
+
+.diner-input:focus {
+    background-color: rgba(16, 14, 14, 0.212); /* Ещё светлее при фокусе */
+}
+
+/* Неоновые кнопки */
+.neon-button {
+    background: linear-gradient(45deg, #ff7bac, #ffa500); /* Розово‑оранжевый градиент */
+    color: #fff;                           /* Белый текст */
+    border: none;
+    padding: 16px 30px;
+    border-radius: 12px;
+    font-size: 17px;
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow:
+        0 5px 10px rgba(0, 0, 0, 0.2),
+        0 0 20px rgba(255, 117, 172, 0.4);
+    transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.neon-button:before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    opacity: 0;
+    transform: translateX(-100%);
+    transition: opacity 0.35s, transform 0.35s;
+}
+
+.neon-button:hover {
+    transform: translateY(-4px) scale(1.03);
+    box-shadow:
+        0 8px 16px rgba(0, 0, 0, 0.25),
+        0 0 30px rgba(255, 117, 172, 0.6);
+}
+
+.neon-button:active {
+    transform: translateY(0) scale(0.97);
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+}
+
+.neon-button:hover::before {
+    opacity: 1;
+    transform: translateX(100%);
+}
+
+/* Правила для изображений в чате */
+.chat-image {
+    max-width: 100%;
+    height: auto;
+    border-radius: 14px;
+    margin: 16px 0;
+    display: block;
+    box-shadow:
+        0 6px 16px rgba(0, 0, 0, 0.25),
+        0 0 30px rgba(255, 117, 172, 0.3);
+    border: 2px solid rgba(255, 117, 172, 0.4);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.chat-image:hover {
+    transform: scale}
